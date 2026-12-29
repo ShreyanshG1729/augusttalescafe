@@ -1,6 +1,8 @@
 const search = document.querySelector("#search");
 const veg = document.querySelector("#veg");
 const tabs = document.querySelector("#tabs");
+const toolbar = document.querySelector(".menu-tools");
+const menuBody = document.querySelector(".menu");
 const sections = document.querySelector("#sections");
 const empty = document.querySelector("#empty");
 const statusText = document.querySelector('[role="status"]');
@@ -53,17 +55,23 @@ const cuisines = menu.map(({ id, title, intro, groups }) => {
 
   const section = append(sections, "section");
   section.id = id;
-  append(section, "h2", "", title);
-  append(section, "p", "intro", intro);
+  const titleBlock = append(section, "div", "cuisine-heading");
+  const emblem = append(titleBlock, "span", "cuisine-emblem");
+  icon(emblem, id + "-icon");
+  const titleText = append(titleBlock, "div", "cuisine-copy");
+  append(titleText, "h2", "", title);
+  append(titleText, "p", "intro", intro);
+  const dishGroups = append(section, "div", "dish-groups");
   const categories = groups.map(group => {
-    const container = append(section, "div", "group");
+    const container = append(dishGroups, "div", "group");
     append(container, "h3", "", group.title);
     const list = append(container, "ul");
     return { container, dishes: group.dishes.map(dish => renderDish(list, dish)) };
   });
 
   tab.addEventListener("click", () => {
-    const destination = section.offsetTop - parseFloat(getComputedStyle(section).scrollMarginTop);
+    const margin = parseFloat(getComputedStyle(section).scrollMarginTop);
+    const destination = window.scrollY + section.getBoundingClientRect().top - margin;
     const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
     bottomTarget = destination >= maxScroll - 2 ? section : null;
     section.scrollIntoView({ block: "start" });
@@ -75,7 +83,7 @@ const cuisines = menu.map(({ id, title, intro, groups }) => {
 function updateActive() {
   const visible = cuisines.filter(cuisine => !cuisine.section.hidden);
   const atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
-  const threshold = tabs.offsetHeight + 40;
+  const threshold = (getComputedStyle(toolbar).position === "sticky" ? toolbar.offsetHeight : 0) + 28;
   let current = visible[0];
   if (atBottom) {
     current = visible.find(item => item.section === bottomTarget) ||
@@ -111,15 +119,21 @@ function filterMenu() {
     count += sectionCount;
   }
   empty.hidden = count !== 0;
-  statusText.textContent = count ? count + (count === 1 ? " dish" : " dishes") : "No dishes found";
+  statusText.textContent = query || veg.checked ? count + (count === 1 ? " dish found" : " dishes found") : "";
   updateActive();
 }
 
-search.addEventListener("input", filterMenu);
+function applyFilters() {
+  const wasPastMenuStart = menuBody.getBoundingClientRect().top < toolbar.offsetHeight;
+  filterMenu();
+  if (wasPastMenuStart) menuBody.scrollIntoView({ behavior: "instant", block: "start" });
+}
+
+search.addEventListener("input", applyFilters);
 search.addEventListener("keydown", event => {
   if (event.key === "Enter") search.blur();
 });
-veg.addEventListener("change", filterMenu);
+veg.addEventListener("change", applyFilters);
 empty.querySelector("button").addEventListener("click", () => {
   search.value = "";
   veg.checked = false;
@@ -133,5 +147,9 @@ window.addEventListener("scroll", () => {
   updateActive();
 }, { passive: true });
 window.addEventListener("resize", updateActive);
+new ResizeObserver(() => {
+  document.documentElement.style.setProperty("--toolbar-height", toolbar.offsetHeight + "px");
+  updateActive();
+}).observe(toolbar);
 window.addEventListener("pageshow", filterMenu);
 filterMenu();

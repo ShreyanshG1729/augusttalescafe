@@ -157,28 +157,31 @@
   </header>
 
   <main>
-    <div class="controls wrap">
-      <label class="search">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
-        <input id="search" type="search" aria-label="Search dishes" placeholder="Search dishes" autocomplete="off" enterkeyhint="done">
-      </label>
-      <label class="veg">
-        <input id="veg" type="checkbox" role="switch">
-        Veg only
-      </label>
+    <div class="menu-tools">
+      <div class="controls wrap">
+        <label class="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+          <input id="search" type="search" aria-label="Search dishes" placeholder="Search dishes" autocomplete="off" enterkeyhint="done">
+        </label>
+        <label class="veg">
+          <input id="veg" type="checkbox" role="switch">
+          Veg only
+        </label>
+      </div>
+      <nav class="wrap" aria-label="Cuisines"><div id="tabs"></div></nav>
     </div>
 
-    <nav aria-label="Cuisines"><div class="wrap" id="tabs"></div></nav>
-
     <div class="wrap menu">
-      <span class="sample" hidden><svg aria-hidden="true"><use href="#book"/></svg>Sample menu</span>
+      <div class="menu-meta">
+        <span class="sample" hidden><svg aria-hidden="true"><use href="#book"/></svg>Sample menu</span>
+        <p role="status"></p>
+      </div>
       <div id="sections"></div>
       <div id="empty" hidden>
         <h2>No dishes found</h2>
         <p>Try another search or clear your filters.</p>
         <button type="button">Clear filters</button>
       </div>
-      <p class="sr-only" role="status"></p>
       <noscript>Please enable JavaScript to see the menu.</noscript>
     </div>
   </main>
