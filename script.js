@@ -123,7 +123,7 @@ function filterMenu() {
     count += sectionCount;
   }
   empty.hidden = count !== 0;
-  statusText.textContent = query || veg.checked ? count + (count === 1 ? " dish found" : " dishes found") : "";
+  statusText.textContent = query || veg.checked ? count + (count === 1 ? " item found" : " items found") : "";
   updateActive();
 }
 

@@ -1,4 +1,4 @@
-// Names from the cafe menu photo. All other details are illustrative.
+// Food names are from the cafe menu photo. Drink names and other details are examples.
 // Verify prices, ingredients, dietary marks and tags before setting this to false.
 const sampleMenu = true;
 
@@ -71,6 +71,27 @@ const menu = [
         dishes: [
           { name: "St. Sebastian Cheesecake", description: "A caramelised top gives way to a soft, custardy centre.", price: 275, veg: false },
           { name: "Pull-Me-Up Dutch Truffle Cake", description: "Chocolate sponge under a cascade of dark ganache.", price: 295, veg: false, tag: "Chef's Special" }
+        ]
+      }
+    ]
+  },
+  {
+    id: "drinks",
+    title: "Drinks",
+    intro: "Hear the ice clink or linger over a warm cup.",
+    groups: [
+      {
+        title: "Cold Drinks",
+        dishes: [
+          { name: "Watermelon Mint Cooler", description: "Watermelon, fresh mint and a squeeze of lime over ice.", price: 165, veg: true },
+          { name: "Classic Cold Coffee", description: "Chilled coffee blended with milk.", price: 185, veg: true }
+        ]
+      },
+      {
+        title: "Hot Drinks",
+        dishes: [
+          { name: "Masala Chai", description: "Black tea simmered with milk, ginger and cardamom.", price: 95, veg: true },
+          { name: "Cappuccino", description: "Espresso with steamed milk and a layer of foam.", price: 145, veg: true }
         ]
       }
     ]

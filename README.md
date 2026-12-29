@@ -4,9 +4,9 @@ A single page for table QR codes. All site assets use relative paths. Open `inde
 
 ## Edit the menu
 
-**Before sharing with customers**, check the nine dish names against the cafe menu and confirm all other details. The photo supplied the names only. Prices, vegetarian status, descriptions, tags and category assignments are examples.
+**Before sharing with customers**, confirm the drinks list and all prices, vegetarian labels, descriptions, tags and category assignments. The food names are from the cafe menu photo. The drinks and other details are examples.
 
-1. Open [menu.js](./menu.js). Each cuisine has an intro and a list of groups. Each group contains a `dishes` array.
+1. Open [menu.js](./menu.js). Each section has an intro and a list of groups. Each group contains a `dishes` array.
 2. Edit a dish or copy one into the appropriate array. Separate entries with a comma. For example, the following is a sample entry.
 
    ```js
@@ -22,7 +22,7 @@ A single page for table QR codes. All site assets use relative paths. Open `inde
    - Enter the price as a number in rupees. The page adds ₹.
    - Use `veg: true` for vegetarian and `veg: false` for non-vegetarian. This controls the symbol and the **Veg only** filter. Confirm ingredients with the kitchen, including eggs in baked goods.
    - Use `"Chef's Special"` or `"Spicy"` for the optional tag. Remove the tag line for an untagged dish.
-   - Edit section titles and group names as needed. Keep the four cuisine IDs unchanged so the navigation icons still match.
+   - Edit section titles and group names as needed. Keep the section IDs unchanged so the navigation icons still match.
 3. Once you have checked every entry, change `const sampleMenu = true;` to `const sampleMenu = false;` to remove the sample notice.
 4. Save and refresh. Try a search with and without **Veg only** and check the prices on a phone.
 
