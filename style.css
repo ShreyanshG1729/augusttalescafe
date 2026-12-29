@@ -84,18 +84,23 @@ header::after {
   border-radius: 12px;
   z-index: 1;
 }
-.rain {
+.rain-depth {
   position: absolute;
-  inset: -120px -15% 0;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='202' height='120'%3E%3Cpath d='M15 5l-4 17m30 47-3 14m32-57-3 11m19 47-5 22m40-96-4 17m39 26-6 25m22 25-2 9m21-85-3 12M15 95l-2 9m107-44-2 10' stroke='%23bcdad1' stroke-linecap='round'/%3E%3C/svg%3E");
-  opacity: .21;
+  pointer-events: none;
+  inset: -24px;
   mask-image: linear-gradient(to right, black 15%, #0004 44% 56%, black 85%);
 }
-@keyframes rainfall { to { transform: translate(-28px, 120px); background-position: 28px 0; } }
-@media (prefers-reduced-motion: no-preference) {
-  .rain { animation: rainfall 2.8s linear infinite; }
-  html { scroll-behavior: smooth; }
+.rain-far { --tile-width: 154px; --tile-height: 92px; --rain-speed: 5.4s; opacity: .08; }
+.rain-middle { --tile-width: 202px; --tile-height: 120px; --rain-speed: 3.5s; opacity: .11; }
+.rain-near { --tile-width: 272px; --tile-height: 162px; --rain-speed: 2.4s; opacity: .14; }
+.rain {
+  position: absolute;
+  inset: calc(-1 * var(--tile-height)) 0 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='202' height='120'%3E%3Cpath d='M15 5l-4 17m30 47-3 14m32-57-3 11m19 47-5 22m40-96-4 17m39 26-6 25m22 25-2 9m21-85-3 12M15 95l-2 9m107-44-2 10' stroke='%23bcdad1' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-size: var(--tile-width) var(--tile-height);
 }
+.rain-middle .rain { background-position: 52px 32px; }
+.rain-near .rain { background-position: 112px -29px; }
 .scene { position: absolute; pointer-events: none; width: 44%; }
 .left { top: 0; left: -5%; max-width: 172px; }
 .right { bottom: 0; right: -9%; width: 40%; max-width: 210px; }
@@ -212,7 +217,7 @@ h1 { font-size: clamp(1.75rem, 8.2vw, 3rem); letter-spacing: -.035em; }
 }
 .veg input:checked { background: #197144; }
 .veg input:checked::before { transform: translateX(16px); }
-#tabs { gap: 4px; padding-bottom: 9px; }
+#tabs { position: relative; gap: 4px; padding-bottom: 9px; }
 #tabs button {
   flex: 1 1 auto;
   justify-content: center;
@@ -391,4 +396,66 @@ li p { grid-column: 2 / -1; margin-top: 5px; color: var(--muted); }
   .cuisine-heading h2 { font-size: clamp(1.75rem, 2.65vw, 2.35rem); }
   .cuisine-emblem { width: 54px; height: 54px; }
   .cuisine-emblem svg { width: 30px; height: 30px; }
+}
+
+/* A static layout is the default. Enhancements never set a hidden starting state. */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+
+  .rain { animation: rainfall var(--rain-speed) linear infinite; }
+  .rain-offscreen .rain { animation-play-state: paused; }
+  .rain-depth { transition: transform 220ms ease-out; }
+  .rain-far { transform: translate3d(var(--far-x, 0px), var(--far-y, 0px), 0); }
+  .rain-middle { transform: translate3d(var(--middle-x, 0px), var(--middle-y, 0px), 0); }
+  .rain-near { transform: translate3d(var(--near-x, 0px), var(--near-y, 0px), 0); }
+  .welcome h1 {
+    transform: var(--title-position, none);
+    transition: transform 240ms ease-out;
+  }
+
+  .cuisine-copy.page-opening {
+    transform-origin: left center;
+    animation: page-opening 460ms cubic-bezier(.2, .65, .3, 1);
+  }
+  .dish-arriving {
+    animation: dish-arriving 340ms cubic-bezier(.2, .65, .3, 1) var(--stagger, 0ms) backwards;
+  }
+  .dish-tapped { animation: dish-tapped 360ms ease-out; }
+
+  #tabs button, .cafe-links a, footer a, footer button {
+    transition: transform 220ms ease-out;
+  }
+  #tabs button:enabled:active, .cafe-links a:active, footer a:active, footer button:enabled:active {
+    transform: translate3d(0, 2px, 0) scale(.97);
+  }
+  .tab-highlight {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    pointer-events: none;
+    width: 100px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--gold);
+    transform-origin: left center;
+    transform: translate3d(var(--highlight-x), var(--highlight-y), 0) scaleX(var(--highlight-width));
+    transition: transform 300ms cubic-bezier(.22, .72, .36, 1);
+  }
+  #tabs:has(.tab-highlight:not([hidden])) button[aria-current] { box-shadow: none; }
+}
+
+@keyframes rainfall {
+  to { transform: translate3d(0, var(--tile-height), 0); }
+}
+@keyframes page-opening {
+  from { transform: perspective(900px) rotateY(-7deg); opacity: .88; }
+  to { transform: none; opacity: 1; }
+}
+@keyframes dish-arriving {
+  from { transform: perspective(900px) translateY(5px) rotateX(-6deg); opacity: .84; }
+  to { transform: none; opacity: 1; }
+}
+@keyframes dish-tapped {
+  40% { transform: perspective(850px) rotateX(var(--tap-x)) rotateY(var(--tap-y)); }
 }

@@ -43,7 +43,9 @@
   </svg>
 
   <header>
-    <div class="rain" aria-hidden="true"></div>
+    <div class="rain-depth rain-far" aria-hidden="true"><div class="rain"></div></div>
+    <div class="rain-depth rain-middle" aria-hidden="true"><div class="rain"></div></div>
+    <div class="rain-depth rain-near" aria-hidden="true"><div class="rain"></div></div>
     <svg class="scene left" preserveAspectRatio="none" viewBox="0 0 440 250" aria-hidden="true">
       <defs>
         <radialGradient id="glow">
@@ -168,7 +170,9 @@
           Veg only
         </label>
       </div>
-      <nav class="wrap" aria-label="Cuisines"><div id="tabs"></div></nav>
+      <nav class="wrap" aria-label="Cuisines">
+        <div id="tabs"><span class="tab-highlight" aria-hidden="true" hidden></span></div>
+      </nav>
     </div>
 
     <div class="wrap menu">
