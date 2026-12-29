@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#12403A">
+  <meta name="description" content="Explore the August Tales Cafe menu, from Indian, Continental and Chinese dishes to desserts.">
+  <title>August Tales Cafe · Menu</title>
+  <link rel="icon" href="./logo.svg">
+  <link rel="preload" href="./fonts/young-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./menu.js" defer></script>
+  <script src="./script.js" defer></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" class="symbols">
+    <defs>
+      <symbol id="indian-icon" viewBox="0 0 32 32">
+        <path d="M3 16h26c-1 6-5 10-9 10h-8c-4 0-8-4-9-10ZM6 20h20M10 28h12M9 12c-4-4 4-4 0-8m7 8c-4-5 4-5 0-10m7 10c-4-4 4-4 0-8"/>
+      </symbol>
+      <symbol id="continental-icon" viewBox="0 0 32 32">
+        <path d="M2 23h28l-3 4H5ZM4 23a12 12 0 0 1 24 0M10 17q1-2 4-3M16 11V8"/>
+        <circle cx="16" cy="6" r="2"/>
+      </symbol>
+      <symbol id="chinese-icon" viewBox="0 0 32 32">
+        <path d="M3 17h26c-1 6-6 10-13 10S4 23 3 17Zm8 12h10M8 17V9q0-3 3-3h18M12 17V9h17M16 17V9M20 17V9M7 6l21-4"/>
+      </symbol>
+      <symbol id="desserts-icon" viewBox="0 0 32 32">
+        <path d="m4 16 16-7q7 1 8 7v11H4Zm0 0h24M4 21q3-3 6 0t6 0 6 0 6 0M15 8q0-4 4-6"/>
+        <circle cx="14" cy="9" r="3"/>
+      </symbol>
+      <symbol id="special" viewBox="0 0 24 24">
+        <path d="M6 15a5 5 0 1 1 2-10 5 5 0 0 1 8 0 5 5 0 1 1 2 10v6H6zM6 17h12M10 13v4m4-4v4"/>
+      </symbol>
+      <symbol id="spicy" viewBox="0 0 24 24">
+        <path d="M3 20C13 20 20 16 20 9q-2-5-7-3Q12 15 3 20ZM13 8l3 2 1-1 2 2M17 6q0-4 4-4"/>
+      </symbol>
+      <symbol id="book" viewBox="0 0 24 24">
+        <path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <header>
+    <div class="rain" aria-hidden="true"></div>
+    <svg class="scene left" preserveAspectRatio="none" viewBox="0 0 440 250" aria-hidden="true">
+      <defs>
+        <radialGradient id="glow">
+          <stop stop-color="#ffb43e" stop-opacity=".6"/>
+          <stop offset="1" stop-color="#f08918" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="glass" x2="0" y2="1">
+          <stop stop-color="#e68c2c"/><stop offset=".5" stop-color="#ffda72"/><stop offset="1" stop-color="#f49937"/>
+        </linearGradient>
+        <g id="lamp">
+          <circle r="102" fill="url(#glow)"/>
+          <path d="M0-200v156" stroke="#031f1d" stroke-width="3"/>
+          <path d="M-5-44h10l2 11 17 13 4 4h-56l4-4 17-13Z" fill="#082825" stroke="#061e1a" stroke-width="2"/>
+          <path d="M-24-15h48l-5 38-19 10-19-10z" fill="url(#glass)"/>
+          <path d="M-9-15h18L7 23 0 32-7 23Z" fill="#ffed9e"/>
+          <path d="M-20 23h40L0 37Z" fill="#17302a"/>
+          <path d="M-24-15h48l-5 38h-38zM-10-15l3 38m17-38L7 23M0 31v12" stroke="#07241f" stroke-width="3" fill="none"/>
+          <path d="M-23-20h46m-42 47h38" stroke="#bb8142" stroke-width="2"/>
+          <path d="M-9-30h18" stroke="#d29b55" stroke-width="3"/>
+          <circle cy="43" r="3" fill="#0b251e"/>
+        </g>
+        <g id="leaf">
+          <path d="M0 0Q8-34 61-12Q32 15 0 0" fill="currentColor"/>
+          <path d="M0 0Q27-13 61-12Q32 15 0 0" fill="#042d28" opacity=".32"/>
+          <path d="M0 0Q23-11 51-11" stroke="#bed68c" stroke-width=".85" opacity=".45" fill="none"/>
+        </g>
+        <g id="sprig">
+          <path d="M0 0Q68-60 143-55" fill="none" stroke="currentColor" stroke-width="3"/>
+          <use href="#leaf" transform="translate(26 -20) rotate(-59) scale(1.15)"/>
+          <use href="#leaf" transform="translate(25 -19) rotate(39) scale(1.15)"/>
+          <use href="#leaf" transform="translate(61 -38) rotate(-45)"/>
+          <use href="#leaf" transform="translate(61 -38) rotate(46)"/>
+          <use href="#leaf" transform="translate(95 -49) rotate(-39) scale(.78)"/>
+          <use href="#leaf" transform="translate(95 -49) rotate(42) scale(.85)"/>
+          <use href="#leaf" transform="translate(129 -55) rotate(12) scale(.83)"/>
+        </g>
+        <path id="spark" d="M0-6Q1-1 5 0Q1 1 0 6Q-1 1-5 0Q-1-1 0-6" fill="#ffd57a"/>
+      </defs>
+      <use href="#lamp" transform="translate(287 54) scale(.68)"/>
+      <use href="#lamp" transform="translate(188 110) scale(1.13)"/>
+      <use class="edge" href="#sprig" color="#082e2b" transform="translate(-25 175) rotate(-37) scale(1.55)"/>
+      <use href="#sprig" color="#3d7659" transform="translate(-35 -26) rotate(66) scale(1.2)"/>
+      <use href="#sprig" color="#1e5845" transform="translate(11 -40) rotate(39) scale(.98)"/>
+      <use class="edge" href="#sprig" color="#35725a" transform="translate(-30 271) rotate(-10) scale(1.30)"/>
+      <use class="edge" href="#sprig" color="#699358" transform="translate(-28 259) rotate(-42) scale(1.11)"/>
+      <use class="edge" href="#sprig" color="#133e32" transform="translate(124 274) rotate(-4) scale(.98)"/>
+      <use class="edge" href="#sprig" color="#082c28" transform="translate(-52 234) rotate(23) scale(1.55)"/>
+      <use class="edge" href="#sprig" color="#427755" transform="translate(83 270) rotate(-13) scale(.94)"/>
+      <use class="edge" href="#sprig" color="#0a3029" transform="translate(176 296) rotate(-1)"/>
+      <use href="#spark" x="234" y="55"/><use href="#spark" x="316" y="176"/>
+      <use href="#spark" x="137" y="146"/>
+      <g fill="#f3bc5d"><circle cx="264" cy="153" r="2"/><circle cx="359" cy="85" r="2"/><circle cx="202" cy="192" r="2.6"/><circle cx="122" cy="85" r="1.7"/></g>
+    </svg>
+    <svg class="scene right" preserveAspectRatio="none" viewBox="0 0 440 250" aria-hidden="true">
+      <defs>
+        <linearGradient id="wood">
+          <stop stop-color="#854733" stop-opacity="0"/><stop offset=".34" stop-color="#b87846"/><stop offset="1" stop-color="#492c22"/>
+        </linearGradient>
+        <linearGradient id="ceramic">
+          <stop stop-color="#d59b5b"/><stop offset=".24" stop-color="#ffe9b3"/><stop offset=".53" stop-color="#fff2ce"/><stop offset="1" stop-color="#bc8654"/>
+        </linearGradient>
+      </defs>
+      <use href="#sprig" color="#265842" transform="translate(451 211) rotate(-105) scale(1.25)"/>
+      <use href="#sprig" color="#41775b" transform="translate(505 236) rotate(-117) scale(1.26)"/>
+      <use href="#sprig" color="#648b56" transform="translate(455 203) rotate(-131) scale(1.14)"/>
+      <use class="edge" href="#sprig" color="#082d26" transform="translate(435 -18) scale(-1.48 1.25) rotate(32)"/>
+      <use class="edge" href="#sprig" color="#347152" transform="translate(465 -15) scale(-1 1) rotate(53)"/>
+      <path d="M0 207h440v43H0z" fill="url(#wood)"/>
+      <path d="M46 207h316m-220 31h133m-176-6h38m155-20h117m-334 7h44" stroke="#ffc377" stroke-opacity=".48" stroke-width="2"/>
+      <ellipse cx="241" cy="224" rx="121" ry="8" fill="#321c15" opacity=".55"/>
+      <g transform="translate(219 150)">
+        <path d="M-103 61Q-94 78-26 78h52q64-1 77-17Z" fill="#c89057"/>
+        <ellipse cy="61" rx="103" ry="11" fill="#fce2af"/>
+        <ellipse cy="61" rx="77" ry="6" fill="#9e653f"/>
+        <path d="M54 5C113-16 95 36 51 38" stroke="#d9ab72" stroke-width="12" fill="none"/>
+        <path d="M54 2C113-19 95 33 51 35" stroke="#ffebbd" stroke-width="6" fill="none"/>
+        <path d="M-63-11Q-62 42-29 54l2 7q27 5 54 0l2-7q33-12 34-65Z" fill="url(#ceramic)"/>
+        <ellipse cy="-11" rx="63" ry="10" fill="#fff2cd"/>
+        <ellipse cy="-10" rx="58" ry="7.5" fill="#713b1d"/>
+        <ellipse cy="-9" rx="53" ry="5.5" fill="#3b2117"/>
+        <path d="M-31-8q-9-3 10-4m28 1q26 0 19 3" stroke="#cf8650" stroke-width="1.5" fill="none"/>
+        <path d="M-59 7Q0 24 59 7M-34 50Q0 58 34 50" fill="none" stroke="#36705c" stroke-width="2.5"/>
+        <use href="#sprig" color="#24604d" transform="translate(-25 40) rotate(5) scale(.30 .34)"/>
+        <g stroke="#ffeed3" fill="none" opacity=".57" stroke-linecap="round">
+          <path d="M-20-33c-34-27 23-41-1-73" stroke-width="3.2"/>
+          <path d="M4-38c36-36-43-47 3-95" stroke-width="4"/>
+          <path d="M24-32c-16-15 26-33 5-55" stroke-width="2.5"/>
+        </g>
+      </g>
+      <use href="#sprig" color="#0b3027" transform="translate(510 220) scale(-1.3 1.4) rotate(23)"/>
+      <use href="#sprig" color="#376e4e" transform="translate(492 269) scale(-1 1) rotate(10)"/>
+      <use href="#spark" x="132" y="92"/><use href="#spark" x="90" y="168"/><use href="#spark" x="285" y="60"/>
+      <g fill="#ffbd55"><circle cx="97" cy="43" r="2"/><circle cx="287" cy="112" r="2.3"/><circle cx="115" cy="195" r="1.8"/></g>
+    </svg>
+    <div class="welcome">
+      <img src="./logo.svg" width="72" height="72" alt="August Tales cat monogram">
+      <h1>August Tales Cafe</h1>
+      <p class="tagline">Every table has a story</p>
+      <p>Welcome in, get cosy.</p>
+    </div>
+    <div class="cafe-links">
+      <a title="Follow us on Instagram" href="https://www.instagram.com/augusttalescafe/" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.3"/><circle cx="17.5" cy="6.7" r=".6"/></svg>
+        <span class="sr-only">Follow us on Instagram</span>
+      </a>
+      <a title="Find and review us on Google Maps" href="https://maps.app.goo.gl/7uSpUvp5PyTMtDuXA" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10q0 5-8 12-8-7-8-12a8 8 0 0 1 16 0Z"/><path fill="currentColor" stroke="none" d="m12 4.9 1.5 3.2 3.5.5-2.5 2.5.6 3.5-3.1-1.7-3.1 1.7.6-3.5L7 8.6l3.5-.5Z"/></svg>
+        <span class="sr-only">Find and review us on Google Maps</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <div class="controls wrap">
+      <label class="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+        <input id="search" type="search" aria-label="Search dishes" placeholder="Search dishes" autocomplete="off" enterkeyhint="done">
+      </label>
+      <label class="veg">
+        <input id="veg" type="checkbox" role="switch">
+        Veg only
+      </label>
+    </div>
+
+    <nav aria-label="Cuisines"><div class="wrap" id="tabs"></div></nav>
+
+    <div class="wrap menu">
+      <span class="sample" hidden><svg aria-hidden="true"><use href="#book"/></svg>Sample menu</span>
+      <div id="sections"></div>
+      <div id="empty" hidden>
+        <h2>No dishes found</h2>
+        <p>Try another search or clear your filters.</p>
+        <button type="button">Clear filters</button>
+      </div>
+      <p class="sr-only" role="status"></p>
+      <noscript>Please enable JavaScript to see the menu.</noscript>
+    </div>
+  </main>
+</body>
+</html>
