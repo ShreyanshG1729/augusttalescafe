@@ -28,7 +28,7 @@ A single page for table QR codes. All site assets use relative paths. Open `inde
 
 ## Enable GitHub Pages
 
-1. Commit and push the site files, including `logo.svg` and the `fonts/` folder, to the repository's `main` branch.
+1. Commit and push the site files, including `logo.svg` and the `fonts/` and `photos/` folders, to the repository's `main` branch.
 2. On GitHub, open **Settings → Pages**. Under **Build and deployment**, select **Deploy from a branch**.
 3. Select **main** and **/ (root)**, then **Save**.
 4. Wait for the Pages deployment to finish. Open the URL shown in Settings on a phone. The expected project URL is `https://shreyanshg1729.github.io/augusttalescafe/`.
